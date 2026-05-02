@@ -1,6 +1,7 @@
 import { env } from '../config/env.js';
 import { fetchEvaluationJson } from './evaluationHttp.js';
 import { logBackend } from '../utils/logger.js';
+import { buildPriorityInbox, normalizePriorityLimit } from '../domain/priorityInbox.js';
 
 const knownTypes = new Map([
   ['placement', 'Placement'],
@@ -128,5 +129,21 @@ export async function fetchNotifications() {
   );
 
   return notifications;
+}
+
+export async function fetchPriorityNotifications(limitValue = 10) {
+  const limit = normalizePriorityLimit(limitValue);
+  await logBackend('info', 'domain', `Building priority inbox with limit ${limit}.`);
+
+  const notifications = await fetchNotifications();
+  const priorityNotifications = buildPriorityInbox(notifications, limit);
+
+  await logBackend(
+    'info',
+    'domain',
+    `Priority inbox sorted successfully with ${priorityNotifications.length} notifications.`
+  );
+
+  return priorityNotifications;
 }
 
