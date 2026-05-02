@@ -49,6 +49,11 @@ textarea {
   width: 100%;
 }
 
+.dashboard-container.MuiContainer-root {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
 .dashboard-header {
   max-width: 760px;
 }
@@ -116,6 +121,12 @@ textarea {
   border: 1px solid #d9e2e7;
   border-radius: 8px;
   padding: 14px;
+}
+
+.filter-bar .MuiFormControl-root,
+.filter-bar .MuiSelect-select,
+.filter-bar .MuiTypography-root {
+  min-height: 40px;
 }
 
 .filter-control {
@@ -194,6 +205,18 @@ textarea {
   background: #ffffff;
 }
 
+.notification-card-heading {
+  gap: 10px;
+}
+
+.notification-card-title-row {
+  flex: 1 1 auto;
+}
+
+.notification-actions {
+  flex: 0 0 auto;
+}
+
 .notification-card-unread {
   border-color: #96c7bf;
   box-shadow: inset 4px 0 0 #1f8a78;
@@ -210,6 +233,7 @@ textarea {
 .notification-message {
   color: #4c5b64;
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 .notification-meta {
@@ -286,11 +310,17 @@ textarea {
   }
 
   .priority-panel {
+    order: -1;
     position: static;
   }
 }
 
 @media (max-width: 600px) {
+  .dashboard-container.MuiContainer-root {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
   .dashboard-surface {
     padding: 22px 0;
   }
@@ -305,9 +335,31 @@ textarea {
     width: 100%;
   }
 
+  .filter-bar .MuiStack-root {
+    align-items: stretch;
+  }
+
   .pagination-group {
     justify-content: space-between;
     margin-left: 0;
+  }
+
+  .notification-card {
+    padding: 14px;
+  }
+
+  .notification-card-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .notification-actions {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .notification-title {
+    white-space: normal;
   }
 
   .stats-grid {

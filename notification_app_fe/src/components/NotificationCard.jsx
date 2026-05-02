@@ -28,14 +28,26 @@ export default function NotificationCard({ notification, onMarkRead }) {
       className={`notification-card ${isUnread ? 'notification-card-unread' : ''}`}
     >
       <Stack spacing={1.5}>
-        <Stack direction="row" spacing={1} alignItems="flex-start" justifyContent="space-between">
-          <Stack direction="row" spacing={1} alignItems="center" minWidth={0}>
+        <Stack
+          direction="row"
+          spacing={1}
+          alignItems="flex-start"
+          justifyContent="space-between"
+          className="notification-card-heading"
+        >
+          <Stack
+            direction="row"
+            spacing={1}
+            alignItems="center"
+            minWidth={0}
+            className="notification-card-title-row"
+          >
             {isUnread ? <CircleIcon className="unread-dot" aria-hidden="true" /> : null}
             <Typography variant="h3" className="notification-title" noWrap>
               {notification.title}
             </Typography>
           </Stack>
-          <Stack direction="row" spacing={0.75} alignItems="center">
+          <Stack direction="row" spacing={0.75} alignItems="center" className="notification-actions">
             <Chip
               label={notification.type}
               size="small"
