@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Container, Stack, Typography } from '@mui/material';
 import NotificationList from '../components/NotificationList.jsx';
+import PriorityNotificationList from '../components/PriorityNotificationList.jsx';
 import StatsCards from '../components/StatsCards.jsx';
-import { fetchNotifications } from '../api/notificationsApi.js';
+import { fetchNotifications, fetchPriorityNotifications } from '../api/notificationsApi.js';
 import { logFrontend } from '../utils/logger.js';
 
 export default function DashboardPage() {
   const [notifications, setNotifications] = useState([]);
+  const [priorityNotifications, setPriorityNotifications] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -20,13 +22,17 @@ export default function DashboardPage() {
       try {
         setLoading(true);
         setError('');
-        const response = await fetchNotifications({ page: 1, limit: 20 });
+        const [response, priorityResponse] = await Promise.all([
+          fetchNotifications({ page: 1, limit: 20 }),
+          fetchPriorityNotifications(10)
+        ]);
 
         if (!active) {
           return;
         }
 
         setNotifications(response.data || []);
+        setPriorityNotifications(priorityResponse.data || []);
         setTotalCount(response.meta?.total || response.data?.length || 0);
       } catch (requestError) {
         if (active) {
@@ -70,12 +76,19 @@ export default function DashboardPage() {
 
           <StatsCards notifications={notifications} totalCount={totalCount} />
 
-          <NotificationList
-            title="All Notifications"
-            notifications={sortedNotifications}
-            loading={loading}
-            error={error}
-          />
+          <section className="dashboard-grid">
+            <NotificationList
+              title="All Notifications"
+              notifications={sortedNotifications}
+              loading={loading}
+              error={error}
+            />
+            <PriorityNotificationList
+              notifications={priorityNotifications}
+              loading={loading}
+              error={error}
+            />
+          </section>
         </Stack>
       </Container>
     </main>

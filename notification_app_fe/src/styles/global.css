@@ -115,12 +115,52 @@ textarea {
   background: transparent;
 }
 
+.dashboard-grid {
+  align-items: start;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 390px);
+}
+
 .panel-section > .MuiTypography-h2 {
   color: #102532;
   font-size: 1.35rem;
   font-weight: 760;
   letter-spacing: 0;
   margin: 0 0 14px;
+}
+
+.priority-panel {
+  background: #ffffff;
+  border: 1px solid #d9e2e7;
+  border-radius: 8px;
+  padding: 18px;
+  position: sticky;
+  top: 18px;
+}
+
+.priority-heading {
+  color: #102532;
+  margin-bottom: 14px;
+}
+
+.priority-heading svg {
+  color: #bb6a00;
+}
+
+.priority-heading .MuiTypography-h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.priority-panel .notification-card {
+  background: #fbfcfe;
+  padding: 14px;
+}
+
+.priority-state {
+  min-height: 120px;
 }
 
 .notification-card {
@@ -207,6 +247,14 @@ textarea {
 @media (max-width: 900px) {
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .priority-panel {
+    position: static;
   }
 }
 
