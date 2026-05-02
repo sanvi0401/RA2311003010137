@@ -14,7 +14,12 @@ const expected = [
   'src/services/evaluationHttp.js',
   'src/services/notificationService.js',
   'src/domain/priorityInbox.js',
-  'scripts/check-priority.mjs'
+  'scripts/check-priority.mjs',
+  'src/controllers/notificationController.js',
+  'src/middleware/errorMiddleware.js',
+  'src/routes/notificationRoutes.js',
+  'src/app.js',
+  'src/server.js'
 ];
 const missing = expected.filter((path) => !existsSync(resolve(process.cwd(), path)));
 
