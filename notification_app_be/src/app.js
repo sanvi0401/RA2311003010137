@@ -6,10 +6,18 @@ import { errorHandler, notFoundHandler } from './middleware/errorMiddleware.js';
 
 export function createApp() {
   const app = express();
+  const allowedOrigins = env.frontendOrigins || [env.frontendOrigin];
 
   app.use(
     cors({
-      origin: env.frontendOrigin
+      origin(origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+          callback(null, true);
+          return;
+        }
+
+        callback(new Error(`CORS origin denied: ${origin}`));
+      }
     })
   );
   app.use(express.json());

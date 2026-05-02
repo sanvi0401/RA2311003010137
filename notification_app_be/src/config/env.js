@@ -3,10 +3,25 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const defaultBaseUrl = 'http://20.207.122.201/evaluation-service';
+const defaultFrontendOrigins = ['http://localhost:3000', 'http://127.0.0.1:3000'];
+
+function parseOrigins(value) {
+  if (!value) {
+    return defaultFrontendOrigins;
+  }
+
+  return value
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+}
+
+const frontendOrigins = parseOrigins(process.env.FRONTEND_ORIGIN);
 
 export const env = {
   port: Number(process.env.PORT || 5000),
-  frontendOrigin: process.env.FRONTEND_ORIGIN || 'http://localhost:3000',
+  frontendOrigin: frontendOrigins[0],
+  frontendOrigins,
   evaluationBaseUrl: process.env.EVALUATION_BASE_URL || defaultBaseUrl,
   evaluationEmail: process.env.EVALUATION_EMAIL || '',
   evaluationName: process.env.EVALUATION_NAME || '',
