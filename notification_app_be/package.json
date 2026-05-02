@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "check": "node scripts/check-backend.mjs"
+    "check": "node scripts/check-backend.mjs",
+    "register": "node scripts/register.mjs",
+    "auth": "node scripts/auth.mjs"
   },
   "dependencies": {
     "@campus/logging-middleware": "workspace:*",
@@ -18,4 +20,3 @@
     "nodemon": "^3.1.9"
   }
 }
-

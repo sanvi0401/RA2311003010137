@@ -1,7 +1,14 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const expected = ['package.json', '.env.example'];
+const expected = [
+  'package.json',
+  '.env.example',
+  'scripts/register.mjs',
+  'scripts/auth.mjs',
+  'scripts/evaluation-client.mjs',
+  'scripts/env-file.mjs'
+];
 const missing = expected.filter((path) => !existsSync(resolve(process.cwd(), path)));
 
 if (missing.length > 0) {
@@ -9,5 +16,13 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
-process.stdout.write('Backend package check passed.\n');
+for (const file of expected.filter((path) => path.endsWith('.mjs'))) {
+  const source = readFileSync(resolve(process.cwd(), file), 'utf8');
 
+  if (source.includes('console.')) {
+    process.stderr.write(`Unexpected console usage found in ${file}.\n`);
+    process.exit(1);
+  }
+}
+
+process.stdout.write('Backend package check passed.\n');
