@@ -9,7 +9,10 @@ const expected = [
   'scripts/evaluation-client.mjs',
   'scripts/env-file.mjs',
   'src/config/env.js',
-  'src/utils/logger.js'
+  'src/utils/logger.js',
+  'src/services/authService.js',
+  'src/services/evaluationHttp.js',
+  'src/services/notificationService.js'
 ];
 const missing = expected.filter((path) => !existsSync(resolve(process.cwd(), path)));
 
@@ -18,7 +21,7 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
-for (const file of expected.filter((path) => path.endsWith('.mjs'))) {
+for (const file of expected.filter((path) => path.endsWith('.mjs') || path.endsWith('.js'))) {
   const source = readFileSync(resolve(process.cwd(), file), 'utf8');
 
   if (source.includes('console.')) {
