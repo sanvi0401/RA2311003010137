@@ -1,0 +1,19 @@
+{
+  "name": "campus-notification-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "Logging_middleware",
+    "notification_app_be",
+    "notification_app_fe"
+  ],
+  "scripts": {
+    "check": "node scripts/check-structure.mjs",
+    "check:backend": "npm --workspace notification_app_be run check",
+    "check:frontend": "npm --workspace notification_app_fe run check",
+    "start:backend": "npm --workspace notification_app_be run dev",
+    "start:frontend": "npm --workspace notification_app_fe run dev"
+  }
+}
+
