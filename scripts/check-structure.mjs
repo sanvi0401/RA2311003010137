@@ -9,6 +9,7 @@ const requiredPaths = [
   'notification_app_be/.env.example',
   'notification_app_fe/package.json',
   'notification_app_fe/.env.example',
+  'notification_system_design.md',
   '.gitignore',
   'package.json'
 ];
@@ -21,4 +22,3 @@ if (missing.length > 0) {
 }
 
 process.stdout.write('Project structure check passed.\n');
-
