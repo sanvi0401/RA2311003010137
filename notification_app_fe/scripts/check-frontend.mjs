@@ -9,7 +9,10 @@ const expected = [
   'src/main.jsx',
   'src/App.jsx',
   'src/pages/DashboardPage.jsx',
-  'src/styles/global.css'
+  'src/styles/global.css',
+  'src/config/runtime.js',
+  'src/utils/logger.js',
+  'src/api/notificationsApi.js'
 ];
 const missing = expected.filter((path) => !existsSync(resolve(process.cwd(), path)));
 
