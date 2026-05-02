@@ -22,6 +22,7 @@ const expected = [
   'src/server.js'
 ];
 const missing = expected.filter((path) => !existsSync(resolve(process.cwd(), path)));
+const forbiddenPattern = ['console', '.'].join('');
 
 if (missing.length > 0) {
   process.stderr.write(`Backend setup is missing:\n${missing.join('\n')}\n`);
@@ -31,7 +32,7 @@ if (missing.length > 0) {
 for (const file of expected.filter((path) => path.endsWith('.mjs') || path.endsWith('.js'))) {
   const source = readFileSync(resolve(process.cwd(), file), 'utf8');
 
-  if (source.includes('console.')) {
+  if (source.includes(forbiddenPattern)) {
     process.stderr.write(`Unexpected console usage found in ${file}.\n`);
     process.exit(1);
   }

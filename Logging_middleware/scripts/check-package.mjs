@@ -10,8 +10,9 @@ if (!existsSync(sourcePath)) {
 }
 
 const source = readFileSync(sourcePath, 'utf8');
+const forbiddenPattern = ['console', '.'].join('');
 
-if (source.includes('console.')) {
+if (source.includes(forbiddenPattern)) {
   process.stderr.write('Unexpected console usage found in logging middleware.\n');
   process.exit(1);
 }
