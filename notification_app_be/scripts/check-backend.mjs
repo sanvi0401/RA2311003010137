@@ -7,7 +7,9 @@ const expected = [
   'scripts/register.mjs',
   'scripts/auth.mjs',
   'scripts/evaluation-client.mjs',
-  'scripts/env-file.mjs'
+  'scripts/env-file.mjs',
+  'src/config/env.js',
+  'src/utils/logger.js'
 ];
 const missing = expected.filter((path) => !existsSync(resolve(process.cwd(), path)));
 
