@@ -13,6 +13,7 @@ const expected = [
   'src/config/runtime.js',
   'src/utils/logger.js',
   'src/api/notificationsApi.js',
+  'src/components/FilterControls.jsx',
   'src/components/NotificationCard.jsx',
   'src/components/NotificationList.jsx',
   'src/components/PriorityNotificationList.jsx',

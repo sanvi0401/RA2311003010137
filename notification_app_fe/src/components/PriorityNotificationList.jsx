@@ -2,7 +2,7 @@ import StarsIcon from '@mui/icons-material/Stars';
 import { Alert, CircularProgress, Stack, Typography } from '@mui/material';
 import NotificationCard from './NotificationCard.jsx';
 
-export default function PriorityNotificationList({ notifications, loading, error }) {
+export default function PriorityNotificationList({ notifications, loading, error, onMarkRead }) {
   return (
     <aside className="priority-panel" aria-label="Priority notifications">
       <Stack direction="row" spacing={1} alignItems="center" className="priority-heading">
@@ -25,11 +25,14 @@ export default function PriorityNotificationList({ notifications, loading, error
       {!loading && !error && notifications.length > 0 ? (
         <Stack spacing={1.25}>
           {notifications.map((notification) => (
-            <NotificationCard key={notification.id} notification={notification} />
+            <NotificationCard
+              key={notification.id}
+              notification={notification}
+              onMarkRead={onMarkRead}
+            />
           ))}
         </Stack>
       ) : null}
     </aside>
   );
 }
-

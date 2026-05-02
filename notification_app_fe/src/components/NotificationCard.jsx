@@ -1,6 +1,7 @@
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
+import DoneIcon from '@mui/icons-material/Done';
 import CircleIcon from '@mui/icons-material/Circle';
-import { Box, Chip, Paper, Stack, Typography } from '@mui/material';
+import { Box, Chip, IconButton, Paper, Stack, Tooltip, Typography } from '@mui/material';
 
 function formatDate(value) {
   if (!value) {
@@ -18,7 +19,7 @@ function formatDate(value) {
   }).format(date);
 }
 
-export default function NotificationCard({ notification }) {
+export default function NotificationCard({ notification, onMarkRead }) {
   const isUnread = notification.read === false;
 
   return (
@@ -27,14 +28,32 @@ export default function NotificationCard({ notification }) {
       className={`notification-card ${isUnread ? 'notification-card-unread' : ''}`}
     >
       <Stack spacing={1.5}>
-        <Stack direction="row" spacing={1} alignItems="center" justifyContent="space-between">
+        <Stack direction="row" spacing={1} alignItems="flex-start" justifyContent="space-between">
           <Stack direction="row" spacing={1} alignItems="center" minWidth={0}>
             {isUnread ? <CircleIcon className="unread-dot" aria-hidden="true" /> : null}
             <Typography variant="h3" className="notification-title" noWrap>
               {notification.title}
             </Typography>
           </Stack>
-          <Chip label={notification.type} size="small" className={`type-chip type-${notification.type}`} />
+          <Stack direction="row" spacing={0.75} alignItems="center">
+            <Chip
+              label={notification.type}
+              size="small"
+              className={`type-chip type-${notification.type}`}
+            />
+            {isUnread && onMarkRead ? (
+              <Tooltip title="Mark as read">
+                <IconButton
+                  aria-label="Mark notification as read"
+                  size="small"
+                  className="mark-read-button"
+                  onClick={() => onMarkRead(notification.id)}
+                >
+                  <DoneIcon />
+                </IconButton>
+              </Tooltip>
+            ) : null}
+          </Stack>
         </Stack>
 
         <Typography variant="body2" className="notification-message">
@@ -55,4 +74,3 @@ export default function NotificationCard({ notification }) {
     </Paper>
   );
 }
-
